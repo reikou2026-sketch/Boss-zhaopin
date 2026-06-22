@@ -1,27 +1,27 @@
-# Boss Job Assistant Design
+# Boss 招聘 Assistant Design
 
 ## Goal
 
-Build a cross-platform desktop app that helps users collect Boss Zhipin job listings locally, apply per-search filtering rules, rank promising roles, and review results efficiently before manually deciding whether to contact or apply.
+Build a cross-platform desktop app that helps users collect Boss 招聘 job listings locally, apply per-search filtering rules, rank promising roles, and review results efficiently before manually deciding whether to contact or apply.
 
 The app is intended for the owner and friends who do not use Codex. It should be packaged as normal Windows and macOS installers, require no command-line usage for end users, and keep all account-sensitive activity under user control.
 
 ## Target Users
 
-- Primary user: wants to find fresher Boss Zhipin roles more efficiently than manual search, especially roles with clear rest-day signals such as "双休" or "周末双休".
+- Primary user: wants to find fresher Boss 招聘 roles more efficiently than manual search, especially roles with clear rest-day signals such as "双休" or "周末双休".
 - Shared users: friends who may use Windows or Mac and should be able to run the app without Codex or developer tools.
 
 ## Core Workflow
 
 1. The user opens the desktop app and creates a new search task.
 2. The user configures rules for that task, including keywords, city, salary range, publish time, required terms, exclusion terms, and bonus terms.
-3. The app opens Boss Zhipin in a local browser context.
-4. The user logs in with their own Boss account when needed.
+3. The app opens Boss 招聘 in a local browser context.
+4. The user logs in with their own Boss 招聘 account when needed.
 5. The app collects visible job cards, paginates through result pages, and opens detail pages when extra description text is needed.
 6. The app cleans and normalizes job text, including punctuation, whitespace, line breaks, and emoji-adjacent terms.
 7. The app filters, scores, and stores results in a local database.
 8. The user reviews results in card view or table view.
-9. The user clicks a job to open the original Boss page and manually decides whether to contact or apply.
+9. The user clicks a job to open the original Boss 招聘 page and manually decides whether to contact or apply.
 
 ## Search Rule Model
 
@@ -114,7 +114,7 @@ Selecting a card opens a detail panel with:
 - Matched terms.
 - Excluded or risky terms.
 - Reason for inclusion, exclusion, or pending status.
-- Link to the original Boss job page.
+- Link to the original Boss 招聘 job page.
 - Local notes.
 
 ### Table View
@@ -150,7 +150,7 @@ Each listing can have a local status:
 - 已投递
 - 已忽略
 
-These states are stored locally and do not modify the Boss account.
+These states are stored locally and do not modify the Boss 招聘 account.
 
 ## Packaging And Sharing
 
@@ -188,7 +188,7 @@ The app should be usable offline for reviewing previously collected jobs.
 
 The app should explicitly avoid risky automation:
 
-- Do not store Boss account passwords.
+- Do not store Boss 招聘 account passwords.
 - Do not bypass captchas or anti-abuse checks.
 - Do not automatically send messages.
 - Do not automatically apply to jobs.
@@ -200,7 +200,7 @@ The app only collects job information visible to the logged-in user, filters and
 
 Primary strategy:
 
-- Use an in-app browser context to load Boss Zhipin.
+- Use an in-app browser context to load Boss 招聘.
 - Let the user log in directly.
 - Read visible job cards and details from the page.
 - Paginate through search results under user-configured limits.
@@ -223,7 +223,7 @@ Lets the user create a per-search rule configuration, optionally starting from a
 
 ### Browser Collector
 
-Loads Boss pages, coordinates login state, collects cards and details, and reports collection progress.
+Loads Boss 招聘 pages, coordinates login state, collects cards and details, and reports collection progress.
 
 ### Text Normalizer
 
@@ -248,7 +248,7 @@ Provides card view, table view, detail panel, status management, and export.
 - If a page fails to load, retry a limited number of times and show the failed URL.
 - If a listing cannot be parsed, keep the raw visible text when possible and mark it as "解析待确认".
 - If export fails, show the file path and error message.
-- If the Boss page layout changes, guide the user into semi-automatic collection mode.
+- If the Boss 招聘 page layout changes, guide the user into semi-automatic collection mode.
 
 ## Testing Strategy
 
@@ -258,14 +258,14 @@ Tests should focus on the behavior most likely to cause wrong search results:
 - Exclusion terms override bonus terms.
 - Missing rest-day text becomes "待确认" instead of being incorrectly removed.
 - Scoring explanations match the actual rules that fired.
-- Local statuses do not affect remote Boss account state.
+- Local statuses do not affect remote Boss 招聘 account state.
 - Export contains the same filtered records visible in the UI.
 
 ## Implementation Defaults
 
 - Frontend: React, TypeScript, and Vite inside Tauri.
 - Local storage: SQLite.
-- First technical milestone: validate the Boss collection path in a small spike before building the full UI.
+- First technical milestone: validate the Boss 招聘 collection path in a small spike before building the full UI.
 - Packaging: generate Windows and macOS installers first; signing and notarization can be added after the first working shareable build.
 
 ## Approved Scope
@@ -280,7 +280,7 @@ The approved first version includes:
 - Card and table result views.
 - Local review statuses.
 - CSV or Excel export.
-- Manual final contact or application on Boss.
+- Manual final contact or application on Boss 招聘.
 
 Out of scope for the first version:
 
