@@ -1,7 +1,14 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig(async () => ({
+declare const process: {
+  env: {
+    TAURI_ENV_DEBUG?: string;
+    TAURI_ENV_PLATFORM?: string;
+  };
+};
+
+export default defineConfig({
   plugins: [react()],
   clearScreen: false,
   server: {
@@ -22,4 +29,4 @@ export default defineConfig(async () => ({
     globals: true,
     setupFiles: "./src/test/setup.ts",
   },
-}));
+});
