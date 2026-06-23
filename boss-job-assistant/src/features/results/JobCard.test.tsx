@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 import { JobCard } from "./JobCard";
 import type { ScoredJob } from "../../domain/types";
 
@@ -34,5 +35,20 @@ describe("JobCard", () => {
     expect(screen.getByText("18-25K")).toBeInTheDocument();
     expect(screen.getByText("双休")).toBeInTheDocument();
     expect(screen.getByText("近地铁")).toBeInTheDocument();
+  });
+
+  it("selects the job and exposes pressed state for the card button", async () => {
+    const onSelect = vi.fn();
+    const user = userEvent.setup();
+
+    render(<JobCard item={scoredJob} selected={true} onSelect={onSelect} />);
+
+    const card = screen.getByRole("button", { name: /产品经理/ });
+    expect(card).toHaveAttribute("type", "button");
+    expect(card).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(card);
+
+    expect(onSelect).toHaveBeenCalledOnce();
   });
 });

@@ -8,13 +8,18 @@ type Props = {
 
 export function JobCard({ item, selected, onSelect }: Props) {
   return (
-    <button className={selected ? "job-card selected" : "job-card"} onClick={onSelect}>
+    <button
+      aria-pressed={selected}
+      className={selected ? "job-card selected" : "job-card"}
+      onClick={onSelect}
+      type="button"
+    >
       <strong>{item.job.title}</strong>
       <span>{item.job.salary}</span>
       <span>{item.job.company}</span>
       <span>{item.job.location}</span>
       <span>匹配分 {item.score}</span>
-      <div>
+      <span>
         {item.strongMatches.map((tag) => (
           <span className="tag positive" key={tag}>
             {tag}
@@ -31,7 +36,7 @@ export function JobCard({ item, selected, onSelect }: Props) {
           </span>
         ))}
         {item.status === "pending" ? <span className="tag neutral">待确认</span> : null}
-      </div>
+      </span>
     </button>
   );
 }
