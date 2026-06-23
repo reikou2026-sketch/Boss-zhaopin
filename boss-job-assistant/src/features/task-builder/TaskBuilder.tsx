@@ -17,6 +17,17 @@ function splitTerms(value: string): string[] {
     .filter(Boolean);
 }
 
+function parseMinSalaryK(value: string): number | null {
+  const trimmedValue = value.trim();
+
+  if (!trimmedValue) {
+    return null;
+  }
+
+  const parsedValue = Number(trimmedValue);
+  return Number.isFinite(parsedValue) ? parsedValue : null;
+}
+
 export function TaskBuilder({ onStart }: Props) {
   const [name, setName] = useState("");
   const [keywords, setKeywords] = useState("");
@@ -33,7 +44,7 @@ export function TaskBuilder({ onStart }: Props) {
       rules: {
         keywords: splitTerms(keywords),
         city,
-        minSalaryK: minSalaryK ? Number(minSalaryK) : null,
+        minSalaryK: parseMinSalaryK(minSalaryK),
         publishWithinDays: 3,
         requiredTitleKeywords: splitTerms(keywords),
         strongMatchTerms: splitTerms(strongMatchTerms),
@@ -60,6 +71,7 @@ export function TaskBuilder({ onStart }: Props) {
       <label>
         最低薪资 K
         <input
+          type="number"
           inputMode="numeric"
           value={minSalaryK}
           onChange={(event) => setMinSalaryK(event.target.value)}
