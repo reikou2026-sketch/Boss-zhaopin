@@ -5,6 +5,7 @@ Boss 招聘 Assistant 是一个本地优先的桌面小工具，用来帮助你�
 ## Safety boundaries
 
 - 不保存 Boss 招聘账号密码。
+- 实验性采集器会把本地浏览器登录态保存在 `.local/boss-playwright-profile/`，便于你下次继续手动采集；不要把 `.local/` 目录分享给别人。
 - 不绕过登录、验证、验证码或平台限制。
 - 不自动联系招聘方。
 - 不自动投递简历。
