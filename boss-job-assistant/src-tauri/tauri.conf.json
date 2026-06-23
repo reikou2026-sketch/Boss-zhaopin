@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "boss-job-assistant",
+  "productName": "Boss 招聘 Assistant",
   "version": "0.1.0",
-  "identifier": "com.wulinghong.boss-job-assistant",
+  "identifier": "com.local.boss-job-assistant",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",

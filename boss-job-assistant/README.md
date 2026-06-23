@@ -1,7 +1,18 @@
-# Tauri + React + Typescript
+# Boss 招聘 Assistant
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+This desktop app helps collect and locally filter Boss 招聘 job listings.
 
-## Recommended IDE Setup
+Safety boundaries:
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- The app does not save Boss 招聘 passwords.
+- The app does not bypass verification.
+- The app does not send recruiter messages.
+- The app does not submit applications.
+- Contact and application decisions stay manual.
+
+Development commands:
+
+- `npm run test:run`
+- `npm run typecheck`
+- `npm run tauri dev`
+- `npm run tauri build`
