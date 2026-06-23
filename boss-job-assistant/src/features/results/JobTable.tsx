@@ -1,4 +1,5 @@
 import type { ScoredJob } from "../../domain/types";
+import { toSafeBossJobUrl } from "../../domain/jobUrl";
 
 export function JobTable({ items }: { items: ScoredJob[] }) {
   return (
@@ -22,7 +23,13 @@ export function JobTable({ items }: { items: ScoredJob[] }) {
             <td>{item.status}</td>
             <td>{item.score}</td>
             <td>
-              <a href={item.job.url}>打开</a>
+              {toSafeBossJobUrl(item.job.url) ? (
+                <a href={toSafeBossJobUrl(item.job.url)} rel="noreferrer">
+                  打开
+                </a>
+              ) : (
+                <span>链接不可用</span>
+              )}
             </td>
           </tr>
         ))}

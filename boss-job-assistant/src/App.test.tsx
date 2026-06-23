@@ -20,7 +20,7 @@ describe("App", () => {
     expect(screen.getByText("命中强匹配：双休")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "打开 Boss 招聘原页面" })).toHaveAttribute(
       "href",
-      "https://example.test/job/1",
+      "https://www.zhipin.com/job_detail/sample-1.html",
     );
   });
 });

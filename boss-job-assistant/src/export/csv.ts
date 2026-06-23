@@ -1,7 +1,8 @@
 import type { ScoredJob } from "../domain/types";
 
 function cell(value: string | number): string {
-  const text = String(value);
+  const rawText = String(value);
+  const text = /^[=+\-@]/.test(rawText) ? `'${rawText}` : rawText;
   if (/[",\n\r]/.test(text)) {
     return `"${text.replace(/"/g, '""')}"`;
   }

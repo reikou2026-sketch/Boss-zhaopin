@@ -10,7 +10,7 @@ export const sampleJobs: JobListing[] = [
     experience: "3-5年",
     education: "本科",
     description: "周末双休✅，不加班，近地铁",
-    url: "https://example.test/job/1",
+    url: "https://www.zhipin.com/job_detail/sample-1.html",
     updatedAt: "2026-06-22T08:00:00.000Z",
     collectedAt: "2026-06-22T09:00:00.000Z",
   },

@@ -63,4 +63,26 @@ describe("toJobCsv", () => {
       ].join("\n"),
     );
   });
+
+  it("prefixes spreadsheet formula-like cells with an apostrophe", () => {
+    const csv = toJobCsv([
+      {
+        ...scoredJob,
+        strongMatches: ["=双休"],
+        bonusMatches: ["+地铁"],
+        riskMatches: ["@风险"],
+        job: {
+          ...scoredJob.job,
+          title: '=HYPERLINK("https://evil.example")',
+          company: "+SUM(1,1)",
+          location: "@上海",
+          url: "-2+3",
+        },
+      },
+    ]);
+
+    expect(csv.split("\n")[1]).toBe(
+      '"\'=HYPERLINK(""https://evil.example"")","\'+SUM(1,1)",18-25K,\'@上海,kept,70,\'=双休,\'+地铁,\'@风险,\'-2+3',
+    );
+  });
 });

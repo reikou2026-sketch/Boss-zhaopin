@@ -4,7 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ScoredJob } from "../../domain/types";
 import { ResultDashboard } from "./ResultDashboard";
 
-function makeJob(overrides: Partial<ScoredJob> & { id: string; title: string; description: string }): ScoredJob {
+type JobFixtureOverrides = Omit<Partial<ScoredJob>, "job"> & {
+  id: string;
+  title: string;
+  description: string;
+  job?: Partial<ScoredJob["job"]>;
+};
+
+function makeJob(overrides: JobFixtureOverrides): ScoredJob {
   return {
     status: "kept",
     score: 80,
@@ -23,7 +30,7 @@ function makeJob(overrides: Partial<ScoredJob> & { id: string; title: string; de
       experience: "3-5年",
       education: "本科",
       description: overrides.description,
-      url: `https://example.test/jobs/${overrides.id}`,
+      url: `https://www.zhipin.com/job_detail/${overrides.id}.html`,
       updatedAt: "2026-06-22T08:00:00.000Z",
       collectedAt: "2026-06-22T09:00:00.000Z",
       ...overrides.job,
@@ -96,7 +103,7 @@ describe("ResultDashboard", () => {
     expect(screen.getByRole("button", { name: "导出 CSV" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "打开 Boss 招聘原页面" })).toHaveAttribute(
       "href",
-      "https://example.test/jobs/job-1",
+      "https://www.zhipin.com/job_detail/job-1.html",
     );
   });
 
@@ -127,5 +134,27 @@ describe("ResultDashboard", () => {
 
     expect(screen.getByText("采集 0")).toBeInTheDocument();
     expect(screen.getByText("选择一个岗位查看详情")).toBeInTheDocument();
+  });
+
+  it("does not render unsafe job URLs as clickable links", async () => {
+    const user = userEvent.setup();
+    const unsafeJob = makeJob({
+      id: "unsafe-job",
+      title: "异常岗位",
+      description: "链接需要人工回源确认",
+      job: {
+        url: "javascript:alert(1)",
+      },
+    });
+
+    render(<ResultDashboard items={[unsafeJob]} />);
+
+    expect(screen.queryByRole("link", { name: "打开 Boss 招聘原页面" })).not.toBeInTheDocument();
+    expect(screen.getByText("原页面链接不可用")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "表格" }));
+
+    expect(screen.queryByRole("link", { name: "打开" })).not.toBeInTheDocument();
+    expect(screen.getByText("链接不可用")).toBeInTheDocument();
   });
 });

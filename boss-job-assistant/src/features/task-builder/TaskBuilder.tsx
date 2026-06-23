@@ -18,6 +18,10 @@ function splitTerms(value: string): string[] {
 }
 
 function parseMinSalaryK(value: string): number | null {
+  return parseNullableNumber(value);
+}
+
+function parseNullableNumber(value: string): number | null {
   const trimmedValue = value.trim();
 
   if (!trimmedValue) {
@@ -33,6 +37,7 @@ export function TaskBuilder({ onStart }: Props) {
   const [keywords, setKeywords] = useState("");
   const [city, setCity] = useState("");
   const [minSalaryK, setMinSalaryK] = useState("");
+  const [publishWithinDays, setPublishWithinDays] = useState("3");
   const [strongMatchTerms, setStrongMatchTerms] = useState("");
   const [exclusionTerms, setExclusionTerms] = useState("");
   const [bonusTerms, setBonusTerms] = useState("");
@@ -45,7 +50,7 @@ export function TaskBuilder({ onStart }: Props) {
         keywords: splitTerms(keywords),
         city,
         minSalaryK: parseMinSalaryK(minSalaryK),
-        publishWithinDays: 3,
+        publishWithinDays: parseNullableNumber(publishWithinDays),
         requiredTitleKeywords: splitTerms(keywords),
         strongMatchTerms: splitTerms(strongMatchTerms),
         exclusionTerms: splitTerms(exclusionTerms),
@@ -75,6 +80,16 @@ export function TaskBuilder({ onStart }: Props) {
           inputMode="numeric"
           value={minSalaryK}
           onChange={(event) => setMinSalaryK(event.target.value)}
+        />
+      </label>
+      <label>
+        发布时间 N 天内
+        <input
+          type="number"
+          inputMode="numeric"
+          min="0"
+          value={publishWithinDays}
+          onChange={(event) => setPublishWithinDays(event.target.value)}
         />
       </label>
       <label>

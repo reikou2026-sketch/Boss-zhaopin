@@ -10,16 +10,20 @@ pub struct AppStore {
 mod tests {
     use super::*;
     use std::fs;
+    use std::sync::atomic::{AtomicU64, Ordering};
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    static TEMP_STORE_COUNTER: AtomicU64 = AtomicU64::new(0);
 
     fn temp_store() -> (AppStore, std::path::PathBuf) {
         let unique = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .expect("system clock should be after unix epoch")
             .as_nanos();
+        let sequence = TEMP_STORE_COUNTER.fetch_add(1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
-            "boss-job-assistant-store-{}-{unique}.sqlite",
-            std::process::id()
+            "boss-job-assistant-store-{}-{unique}-{sequence}.sqlite",
+            std::process::id(),
         ));
         let store = AppStore::new(&path).expect("store should initialize");
 

@@ -14,6 +14,8 @@ describe("TaskBuilder", () => {
     await user.type(screen.getByLabelText("岗位关键词"), "产品经理");
     await user.type(screen.getByLabelText("城市"), "上海");
     await user.type(screen.getByLabelText("最低薪资 K"), "15");
+    await user.clear(screen.getByLabelText("发布时间 N 天内"));
+    await user.type(screen.getByLabelText("发布时间 N 天内"), "7");
     await user.type(screen.getByLabelText("强匹配词"), "双休， 周末双休");
     await user.type(screen.getByLabelText("排除词"), "大小周,外包");
     await user.type(screen.getByLabelText("加分词"), "近地铁,不加班");
@@ -26,7 +28,7 @@ describe("TaskBuilder", () => {
           keywords: ["产品经理"],
           city: "上海",
           minSalaryK: 15,
-          publishWithinDays: 3,
+          publishWithinDays: 7,
           requiredTitleKeywords: ["产品经理"],
           strongMatchTerms: ["双休", "周末双休"],
           exclusionTerms: ["大小周", "外包"],
@@ -67,6 +69,24 @@ describe("TaskBuilder", () => {
       expect.objectContaining({
         rules: expect.objectContaining({
           minSalaryK: null,
+        }),
+      }),
+    );
+  });
+
+  it("allows disabling the publish-time filter for a search", async () => {
+    const onStart = vi.fn();
+    const user = userEvent.setup();
+
+    render(<TaskBuilder onStart={onStart} />);
+
+    await user.clear(screen.getByLabelText("发布时间 N 天内"));
+    await user.click(screen.getByRole("button", { name: "开始搜索" }));
+
+    expect(onStart).toHaveBeenCalledWith(
+      expect.objectContaining({
+        rules: expect.objectContaining({
+          publishWithinDays: null,
         }),
       }),
     );
