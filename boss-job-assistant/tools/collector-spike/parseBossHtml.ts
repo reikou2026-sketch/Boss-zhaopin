@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import type { JobListing } from "../../src/domain/types";
 
-function text($el: cheerio.Cheerio<cheerio.Element>, selector: string): string {
+function text($el: ReturnType<cheerio.CheerioAPI>, selector: string): string {
   return $el.find(selector).first().text().trim();
 }
 
