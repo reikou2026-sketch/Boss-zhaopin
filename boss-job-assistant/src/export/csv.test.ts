@@ -26,12 +26,41 @@ const scoredJob: ScoredJob = {
 };
 
 describe("toJobCsv", () => {
-  it("exports visible job fields and match explanations", () => {
-    const csv = toJobCsv([scoredJob]);
+  it("exports exact columns and joins match arrays with pipes", () => {
+    expect(toJobCsv([scoredJob])).toBe(
+      [
+        "岗位,公司,薪资,地点,状态,分数,强匹配,加分项,风险项,链接",
+        "产品经理,示例科技,18-25K,上海,kept,70,双休,近地铁|不加班,,https://example.test/job/1",
+      ].join("\n"),
+    );
+  });
 
-    expect(csv).toContain("岗位,公司,薪资,地点,状态,分数,强匹配,加分项,风险项,链接");
-    expect(csv).toContain("产品经理");
-    expect(csv).toContain("双休");
-    expect(csv).toContain("https://example.test/job/1");
+  it("quotes comma, quote, newline, and carriage return cells exactly", () => {
+    const csv = toJobCsv([
+      {
+        ...scoredJob,
+        status: "excluded",
+        score: 12,
+        strongMatches: ['强"匹配'],
+        bonusMatches: ["近地铁", "可远程"],
+        riskMatches: ["加班\r多"],
+        job: {
+          ...scoredJob.job,
+          id: "job-2",
+          title: "运营,经理",
+          company: '引号"公司',
+          salary: "18-25K\n13薪",
+          location: "上海\r徐汇",
+          url: "https://example.test/job/2?tag=a,b",
+        },
+      },
+    ]);
+
+    expect(csv).toBe(
+      [
+        "岗位,公司,薪资,地点,状态,分数,强匹配,加分项,风险项,链接",
+        '"运营,经理","引号""公司","18-25K\n13薪","上海\r徐汇",excluded,12,"强""匹配",近地铁|可远程,"加班\r多","https://example.test/job/2?tag=a,b"',
+      ].join("\n"),
+    );
   });
 });
