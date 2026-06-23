@@ -1,10 +1,18 @@
 import { chromium } from "playwright";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const profileDir = ".local/boss-playwright-profile";
 const outputPath = ".local/boss-search-page.html";
 
+export async function prepareCollectorOutputDirectory(path: string): Promise<void> {
+  await mkdir(dirname(path), { recursive: true });
+}
+
 async function main() {
+  await prepareCollectorOutputDirectory(outputPath);
+
   const context = await chromium.launchPersistentContext(profileDir, {
     headless: false,
     viewport: { width: 1440, height: 1000 },
@@ -18,7 +26,9 @@ async function main() {
   await context.close();
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

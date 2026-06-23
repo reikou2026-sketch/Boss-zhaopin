@@ -20,6 +20,11 @@ describe("parseBossSearchHtml", () => {
       experience: "3-5年",
       education: "本科",
       description: "周末双休✅，不加班，近地铁",
+      url: "https://www.example.test/job_detail/abc.html",
+      updatedAt: null,
     });
+    expect(jobs[0].collectedAt).toMatch(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+    );
   });
 });
