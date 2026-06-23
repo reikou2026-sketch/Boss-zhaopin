@@ -14,7 +14,13 @@ describe("App", () => {
     await user.type(screen.getByLabelText("强匹配词"), "双休");
     await user.click(screen.getByRole("button", { name: "开始搜索" }));
 
-    expect(screen.getAllByText("产品经理").length).toBeGreaterThan(0);
-    expect(screen.getByText(/采集/)).toBeInTheDocument();
+    expect(screen.getByText("采集 1")).toBeInTheDocument();
+    expect(screen.getByText("保留 1")).toBeInTheDocument();
+    expect(screen.getByText("匹配分 50")).toBeInTheDocument();
+    expect(screen.getByText("命中强匹配：双休")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "打开 Boss 招聘原页面" })).toHaveAttribute(
+      "href",
+      "https://example.test/job/1",
+    );
   });
 });
