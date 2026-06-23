@@ -4,6 +4,11 @@ use store::{AppStore, SaveTaskRequest, StoredTask};
 use tauri::Manager;
 
 #[tauri::command]
+fn greet(name: &str) -> String {
+    format!("Hello, {name}! You've been greeted from Rust!")
+}
+
+#[tauri::command]
 fn save_task(store: tauri::State<'_, AppStore>, request: SaveTaskRequest) -> Result<(), String> {
     store.save_task(request).map_err(|error| error.to_string())
 }
@@ -24,7 +29,7 @@ pub fn run() {
             app.manage(AppStore::new(&store_path)?);
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![save_task, list_tasks])
+        .invoke_handler(tauri::generate_handler![greet, save_task, list_tasks])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
