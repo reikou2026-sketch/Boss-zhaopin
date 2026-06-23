@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "boss-job-assistant",
+        "title": "Boss 招聘 Assistant",
         "width": 800,
         "height": 600
       }
