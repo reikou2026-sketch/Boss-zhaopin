@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
 import type { ScoredJob } from "../../domain/types";
+import { toJobCsv } from "../../export/csv";
 import { DetailPanel } from "./DetailPanel";
 import { JobCard } from "./JobCard";
 import { JobTable } from "./JobTable";
+
+function downloadCsv(items: ScoredJob[]) {
+  const blob = new Blob([toJobCsv(items)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "boss-jobs.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export function ResultDashboard({ items }: { items: ScoredJob[] }) {
   const [selectedId, setSelectedId] = useState(items[0]?.job.id ?? null);
@@ -26,6 +37,9 @@ export function ResultDashboard({ items }: { items: ScoredJob[] }) {
         </button>
         <button onClick={() => setView("table")} type="button">
           表格
+        </button>
+        <button onClick={() => downloadCsv(items)} type="button">
+          导出 CSV
         </button>
       </header>
       {view === "cards" ? (

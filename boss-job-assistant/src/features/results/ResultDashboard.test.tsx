@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ScoredJob } from "../../domain/types";
 import { ResultDashboard } from "./ResultDashboard";
 
@@ -43,6 +43,11 @@ const secondJob = makeJob({
   description: "负责增长实验",
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
 describe("ResultDashboard", () => {
   it("selects the first job when items change from empty to populated", () => {
     const { rerender } = render(<ResultDashboard items={[]} />);
@@ -83,6 +88,38 @@ describe("ResultDashboard", () => {
     await user.click(screen.getByRole("button", { name: "卡片" }));
 
     expect(screen.getByRole("button", { name: /产品经理/ })).toBeInTheDocument();
+  });
+
+  it("shows export and original-page actions without auto applying", () => {
+    render(<ResultDashboard items={[firstJob]} />);
+
+    expect(screen.getByRole("button", { name: "导出 CSV" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "打开 Boss 招聘原页面" })).toHaveAttribute(
+      "href",
+      "https://example.test/jobs/job-1",
+    );
+  });
+
+  it("downloads the current results as boss-jobs.csv", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => "blob:boss-jobs");
+    const revokeObjectURL = vi.fn();
+    let clickedDownload = "";
+    let clickedHref = "";
+    vi.stubGlobal("URL", { ...URL, createObjectURL, revokeObjectURL });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      clickedDownload = this.download;
+      clickedHref = this.href;
+    });
+
+    render(<ResultDashboard items={[firstJob]} />);
+
+    await user.click(screen.getByRole("button", { name: "导出 CSV" }));
+
+    expect(createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
+    expect(clickedDownload).toBe("boss-jobs.csv");
+    expect(clickedHref).toBe("blob:boss-jobs");
+    expect(revokeObjectURL).toHaveBeenCalledWith("blob:boss-jobs");
   });
 
   it("shows the empty-list fallback", () => {
