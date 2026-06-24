@@ -1,0 +1,91 @@
+:root {
+  color: #162018;
+  background: #f5f3ec;
+  font-family: "Avenir Next", "PingFang SC", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.app,
+.results {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.task-builder {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+input {
+  border: 1px solid #c8c0ae;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+button {
+  border: 1px solid #173d2b;
+  border-radius: 6px;
+  background: #173d2b;
+  color: white;
+  padding: 10px 14px;
+}
+
+.results header,
+.results main {
+  display: flex;
+  gap: 16px;
+}
+
+.card-list {
+  display: grid;
+  gap: 10px;
+  width: min(520px, 100%);
+}
+
+.job-card {
+  display: grid;
+  gap: 6px;
+  color: #162018;
+  background: #fffdf7;
+  text-align: left;
+}
+
+.job-card.selected {
+  outline: 2px solid #173d2b;
+}
+
+.tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.positive,
+.bonus {
+  background: #dbeedc;
+}
+
+.risk {
+  background: #f5d0c7;
+}
+
+.neutral {
+  background: #e7e1d4;
+}
+
+.detail-panel {
+  flex: 1;
+  min-width: 280px;
+}
